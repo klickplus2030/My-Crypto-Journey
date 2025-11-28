@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحليل FIL المتكامل - ICT + Elliott Wave - مسائي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .timestamp {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .timestamp p {
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+        
+        .price-banner {
+            background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .signal-box {
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .card h3 {
+            color: #764ba2;
+            margin: 20px 0 15px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f5f7fa;
+        }
+        
+        .buy {
+            color: #38ef7d;
+            font-weight: bold;
+        }
+        
+        .sell {
+            color: #ff6a00;
+            font-weight: bold;
+        }
+        
+        .hold {
+            color: #ffa500;
+            font-weight: bold;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .alert-box {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-right: 5px solid;
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, rgba(56, 239, 125, 0.1) 0%, rgba(17, 153, 142, 0.1) 100%);
+            border-color: #38ef7d;
+        }
+        
+        .alert-warning {
+            background: linear-gradient(135deg, rgba(255, 165, 0, 0.1) 0%, rgba(255, 107, 0, 0.1) 100%);
+            border-color: #ff6a00;
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, rgba(245, 87, 108, 0.1) 0%, rgba(255, 0, 0, 0.1) 100%);
+            border-color: #ff0000;
+        }
+        
+        .chart-ascii {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            white-space: pre;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+        
+        .calculator {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .input-group {
+            margin: 15px 0;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        
+        .calc-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        
+        .calc-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .result-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid #38ef7d;
+        }
+        
+        .level-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-right: 5px solid;
+            background: #f5f7fa;
+        }
+        
+        .level-box span:first-child {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .level-resistance {
+            border-color: #ff6a00;
+        }
+        
+        .level-support {
+            border-color: #38ef7d;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #38ef7d 0%, #11998e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                width: 100%;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 تحليل FIL المتكامل - ICT + Elliott Wave</h1>
+            <p style="font-size: 1.2em; margin-top: 15px;">Filecoin / USDT - التحليل الشامل</p>
+            <div class="timestamp">
+                <p><strong>📅 تاريخ الإنشاء:</strong> 23 نوفمبر 2025 - 18:30 EST</p>
+                <p><strong>🔄 آخر تحديث:</strong> 26 نوفمبر 2025 - 19:30 EST (تحديث مسائي)</p>
+                <p><strong>⏰ التحديث:</strong> مسائي - تغير مهم في الوضع!</p>
+            </div>
+        </div>
+
+        <div class="price-banner">
+            💰 السعر الحالي: $1.669 📈 (+3.7%)
+        </div>
+
+        <div class="signal-box" style="background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%); color: white;">
+            <span style="font-size: 1.5em;">🟡</span> WAIT & WATCH - تغير مهم!
+        </div>
+
+        <div class="alert-box alert-warning">
+            <strong>⚠️ تحديث مهم:</strong><br><br>
+            <strong>الصباح:</strong> كنا ننتظر كسر $1.60<br>
+            <strong>المساء:</strong> السعر صعد لـ $1.669 بدلاً من الكسر!<br>
+            <strong>الآن:</strong> نراقب $1.70-$1.75 (منطقة حاسمة)<br><br>
+            <strong>🎯 المستوى الحرج: $1.70-$1.75</strong><br>
+            • رُفض = خطتنا صحيحة ✅ (تأخير 2-3 أيام)<br>
+            • اخترق = إعادة تقييم ⚠️
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('summary')">📋 الملخص التنفيذي</button>
+            <button class="tab-button" onclick="openTab('convergence')">🔥 النقاط المشتركة</button>
+            <button class="tab-button" onclick="openTab('scenarios')">📊 السيناريوهات</button>
+            <button class="tab-button" onclick="openTab('dca')">💰 خطة DCA</button>
+            <button class="tab-button" onclick="openTab('exit')">🚀 خطة التخارج</button>
+            <button class="tab-button" onclick="openTab('calculators')">🧮 الحاسبات</button>
+        </div>
+
+        <!-- Summary Tab -->
+        <div id="summary" class="tab-content active">
+            <div class="card">
+                <h2>📋 الملخص التنفيذي</h2>
+                
+                <h3>📍 الوضع الحالي:</h3>
+                <table>
+                    <tr>
+                        <th>البند</th>
+                        <th>القيمة</th>
+                        <th>التغير</th>
+                    </tr>
+                    <tr>
+                        <td>السعر</td>
+                        <td class="buy">$1.669</td>
+                        <td class="buy">+3.7% (من $1.609)</td>
+                    </tr>
+                    <tr>
+                        <td>الكمية الحالية</td>
+                        <td>25.5 FIL</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>متوسط الدخول</td>
+                        <td>$2.754</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>قيمة المحفظة</td>
+                        <td>$42.56</td>
+                        <td class="sell">-$27.67 (-39.4%)</td>
+                    </tr>
+                    <tr>
+                        <td>للتعادل</td>
+                        <td class="sell">+65% من السعر الحالي</td>
+                        <td>-</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 30px;">🎯 ما حدث اليوم:</h3>
+                <div class="alert-box" style="background: linear-gradient(135deg, rgba(255, 165, 0, 0.15) 0%, white 100%); border-color: #ff6a00;">
+                    <p><strong>الصباح ($1.609):</strong></p>
+                    <p>✅ توقعنا كسر $1.60 خلال ساعات</p>
+                    <p>✅ قلنا: "المحاولة الثالثة = الكسر يحدث"</p>
+                    <p>✅ احتمالية الهبوط: 85%</p>
+                    <br>
+                    <p><strong>المساء ($1.669):</strong></p>
+                    <p>⚠️ $1.60 صمد - لم يُكسر!</p>
+                    <p>⚠️ ارتداد قوي من $1.575</p>
+                    <p>⚠️ صعد +4% خلال ساعات</p>
+                    <p>⚠️ يختبر الآن $1.70 مرة أخرى</p>
+                </div>
+
+                <h3>🎯 السيناريوهات المحدثة:</h3>
+                <table>
+                    <tr>
+                        <th>السيناريو</th>
+                        <th>الاحتمال</th>
+                        <th>الوصف</th>
+                        <th>الإجراء</th>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(255, 107, 0, 0.15) 0%, white 100%);">
+                        <td class="sell"><strong>1. رفض ثم هبوط</strong></td>
+                        <td><strong>50%</strong></td>
+                        <td>يُرفض من $1.70-$1.75<br>عودة لـ $1.60<br>كسر ثم هبوط لـ $1.30</td>
+                        <td class="buy"><strong>✅ حافظ على أمر $1.30</strong><br>تأخير 2-3 أيام فقط</td>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(56, 239, 125, 0.1) 0%, white 100%);">
+                        <td class="buy"><strong>2. اختراق صاعد</strong></td>
+                        <td><strong>30%</strong></td>
+                        <td>يخترق $1.75<br>صعود لـ $1.85-$2.00<br>تأجيل $1.30</td>
+                        <td class="hold"><strong>⚠️ راقب $1.75</strong><br>إعادة تقييم عند الاختراق</td>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(245, 87, 108, 0.1) 0%, white 100%);">
+                        <td class="sell"><strong>3. فخ صاعد</strong></td>
+                        <td><strong>20%</strong></td>
+                        <td>يصل $1.75-$1.80<br>رفض عنيف<br>انهيار سريع لـ $1.30</td>
+                        <td class="buy"><strong>✅ الأفضل لخطتك!</strong><br>وصول أسرع للهدف</td>
+                    </tr>
+                </table>
+
+                <div class="alert-box alert-success">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">💡 التوصية:</h3>
+                    <p style="font-size: 1.1em;"><strong>🟡 انتظر وراقب $1.70-$1.75</strong></p>
+                    <p style="margin-top: 10px;">✅ إذا رُفض = خطتك صحيحة (تأخير بسيط)</p>
+                    <p>⚠️ إذا اخترق = نعيد التقييم</p>
+                    <p style="margin-top: 15px; color: #667eea;"><strong>🎯 الهدف النهائي $1.30 لم يتغير - احتمالية: 70%</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Convergence Tab -->
+        <div id="convergence" class="tab-content">
+            <div class="card">
+                <h2>🔥 النقاط المشتركة بين ICT و Elliott Wave</h2>
+                
+                <div class="alert-box alert-success">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">📊 إجمالي التوافق: 87% ⭐⭐⭐⭐⭐</h3>
+                    <p>تحليل مفصل للنقاط التي يتفق فيها ICT و Elliott Wave تماماً</p>
+                </div>
+
+                <h3>1️⃣ تحديد المرحلة الحالية:</h3>
+                <table>
+                    <tr>
+                        <th>المنهجية</th>
+                        <th>المرحلة</th>
+                        <th>الوصف</th>
+                    </tr>
+                    <tr>
+                        <td><strong>ICT</strong></td>
+                        <td class="hold">Manipulation Phase (PO3)</td>
+                        <td>• Accumulation: $1.575-$1.60 ✅<br>• Manipulation: $1.60-$1.75 🔄 (نحن هنا)<br>• Distribution: $1.75 → $1.30 ⏳</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Elliott Wave</strong></td>
+                        <td class="hold">Wave (iv) Extended</td>
+                        <td>• Wave (iii): $8.50 → $1.575 ✅<br>• Wave (iv): $1.575 → $1.70 🔄 (نحن هنا)<br>• Wave (v): $1.70 → $1.20-$1.40 ⏳</td>
+                    </tr>
+                    <tr style="background: #e8f5e9;">
+                        <td colspan="3" class="buy"><strong>التوافق: 85% ⭐⭐⭐⭐</strong> - كلاهما يرى مرحلة التلاعب/التصحيح المؤقت قبل الهبوط النهائي</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 30px;">2️⃣ المستويات الحرجة المشتركة:</h3>
+                <table>
+                    <tr>
+                        <th>المستوى</th>
+                        <th>تحليل ICT</th>
+                        <th>تحليل Elliott</th>
+                        <th>التوافق</th>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(255, 107, 0, 0.2) 0%, white 100%);">
+                        <td class="sell"><strong>$1.75</strong></td>
+                        <td>Bearish FVG Top<br>Premium Zone Edge<br>Distribution Start</td>
+                        <td>Wave (iv) Max<br>0.50 Fib Retracement<br>نهاية التصحيح</td>
+                        <td class="sell"><strong>95%</strong> ⭐⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(255, 165, 0, 0.15) 0%, white 100%);">
+                        <td class="hold"><strong>$1.70</strong></td>
+                        <td>Liquidity Pool<br>Equal Highs<br>Resistance Zone</td>
+                        <td>Wave (iv) Target<br>0.382 Fib<br>Psychological Level</td>
+                        <td class="hold"><strong>90%</strong> ⭐⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(56, 239, 125, 0.15) 0%, white 100%);">
+                        <td class="buy"><strong>$1.60</strong></td>
+                        <td>Daily Order Block<br>صمد 3 مرات<br>Major Support</td>
+                        <td>Wave (iii) End<br>Invalidation Level<br>Critical Support</td>
+                        <td class="buy"><strong>95%</strong> ⭐⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(56, 239, 125, 0.25) 0%, white 100%);">
+                        <td class="buy"><strong>$1.30</strong></td>
+                        <td>Weekly OB Core<br>OTE 0.79<br>Deep Discount</td>
+                        <td>Wave (v) Target 2<br>1.618 Extension<br>Wave C End</td>
+                        <td class="buy"><strong>95%</strong> ⭐⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(56, 239, 125, 0.2) 0%, white 100%);">
+                        <td class="buy"><strong>$1.20</strong></td>
+                        <td>Weekly OB Bottom<br>Extreme Discount</td>
+                        <td>Wave (2) Bottom<br>2.00 Extension</td>
+                        <td class="buy"><strong>90%</strong> ⭐⭐⭐⭐⭐</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 30px;">3️⃣ Fibonacci = Order Blocks:</h3>
+                <div class="alert-box" style="background: linear-gradient(135deg, rgba(56, 239, 125, 0.1) 0%, white 100%); border-color: #38ef7d;">
+                    <p><strong>🎯 التطابق الذهبي:</strong></p>
+                    <p style="font-size: 1.2em; color: #667eea; margin: 15px 0;">
+                        <strong>$1.30 = Fib 1.786 + OTE 0.79 + Wave C Target!</strong>
+                    </p>
+                    <p>نسبة التأكيد: <strong>95%</strong> ⭐⭐⭐⭐⭐</p>
+                </div>
+
+                <h3 style="margin-top: 30px;">4️⃣ Power of 3 = موجات Elliott:</h3>
+                <table>
+                    <tr>
+                        <th>ICT Power of 3</th>
+                        <th>Elliott Wave</th>
+                        <th>التوافق</th>
+                    </tr>
+                    <tr style="background: #e8f5e9;">
+                        <td><strong>1. ACCUMULATION</strong><br>$1.575-$1.60<br>Smart Money يشتري</td>
+                        <td><strong>Wave (iii) End</strong><br>$1.575<br>القاع / Capitulation</td>
+                        <td class="buy"><strong>✅ متطابق</strong></td>
+                    </tr>
+                    <tr style="background: #fff3e0;">
+                        <td><strong>2. MANIPULATION</strong><br>$1.60-$1.75 🔄<br>تذبذب عنيف<br>Liquidity Sweep</td>
+                        <td><strong>Wave (iv)</strong><br>$1.60-$1.70 🔄<br>Correction<br>ABC Pattern</td>
+                        <td class="hold"><strong>✅ نحن هنا</strong></td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td><strong>3. DISTRIBUTION</strong><br>$1.75 → $1.30 ⏳<br>Smart Money يبيع<br>هبوط قوي</td>
+                        <td><strong>Wave (v)</strong><br>Final Drop<br>5 Waves Down<br>Climax</td>
+                        <td class="sell"><strong>✅ قادم</strong></td>
+                    </tr>
+                </table>
+                <p style="text-align: center; margin-top: 20px; font-size: 1.2em; color: #667eea;">
+                    <strong>التوافق: 92% ⭐⭐⭐⭐⭐</strong>
+                </p>
+
+                <h3 style="margin-top: 30px;">5️⃣ التوقيت الزمني:</h3>
+                <table>
+                    <tr>
+                        <th>التاريخ</th>
+                        <th>ICT Kill Zones</th>
+                        <th>Elliott Wave Timing</th>
+                        <th>التوافق</th>
+                    </tr>
+                    <tr>
+                        <td><strong>27 نوفمبر</strong></td>
+                        <td>London KZ - رفض من $1.70-$1.75</td>
+                        <td>Wave (iv) تنتهي</td>
+                        <td class="hold"><strong>85%</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>28 نوفمبر</strong></td>
+                        <td>NY KZ - كسر $1.60</td>
+                        <td>Wave (v) تبدأ - Wave 1</td>
+                        <td class="buy"><strong>90%</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>1-3 ديسمبر</strong></td>
+                        <td>Weekly OB Entry Zone</td>
+                        <td>Wave 3 من (v) - أقوى موجة</td>
+                        <td class="buy"><strong>95%</strong></td>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(56, 239, 125, 0.2) 0%, white 100%);">
+                        <td><strong>5-8 ديسمبر</strong></td>
+                        <td>Weekly OB Core ($1.30)</td>
+                        <td>Wave C End / Wave (2) Bottom</td>
+                        <td class="buy"><strong>95%</strong> ⭐⭐⭐⭐⭐</td>
+                    </tr>
+                </table>
+
+                <div class="alert-box alert-success" style="margin-top: 30px;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">✅ الخلاصة - Confirmation Score:</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 87%;">87%</div>
+                    </div>
+                    <p style="margin-top: 15px; font-size: 1.1em;">
+                        <strong>🎯 أقوى النقاط المشتركة:</strong>
+                    </p>
+                    <ul style="margin-top: 10px; margin-right: 20px;">
+                        <li><strong>$1.30 = الهدف الذهبي</strong> (95% توافق)</li>
+                        <li><strong>$1.70-$1.75 = منطقة الرفض</strong> (87% توافق)</li>
+                        <li><strong>$1.60 = المستوى الحاسم</strong> (92% توافق)</li>
+                        <li><strong>التوقيت: 5-10 أيام</strong> (86% توافق)</li>
+                        <li><strong>النطاق: $1.20-$1.40</strong> (91% توافق)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scenarios Tab -->
+        <div id="scenarios" class="tab-content">
+            <div class="card">
+                <h2>📊 السيناريوهات المفصلة</h2>
+                
+                <h3>📉 السيناريو 1: رفض ثم هبوط (احتمال 50%) ⭐</h3>
+                <div class="alert-box" style="background: linear-gradient(135deg, rgba(255, 107, 0, 0.1) 0%, white 100%); border-color: #ff6a00;">
+                    <h4>المراحل:</h4>
+                    <p><strong>Phase 1: الرفض (27 نوفمبر)</strong></p>
+                    <p>• يُرفض من $1.70-$1.75 (Bearish FVG)</p>
+                    <p>• عودة لـ $1.65 (Equilibrium)</p>
+                    <p>• اختبار $1.60 (Daily OB)</p>
+                    <br>
+                    <p><strong>Phase 2: الكسر (28 نوفمبر)</strong></p>
+                    <p>• كسر $1.60 للأسفل</p>
+                    <p>• Displacement هابط سريع</p>
+                    <p>• هدف $1.55 → $1.50</p>
+                    <br>
+                    <p><strong>Phase 3: الهدف (1-5 ديسمبر)</strong></p>
+                    <p>• $1.45 ← OTE 0.62</p>
+                    <p>• $1.38 ← OTE 0.79</p>
+                    <p>• 🎯 $1.30 ← Weekly OB Core</p>
+                    <br>
+                    <p><strong>Phase 4: القاع (7-10 ديسمبر)</strong></p>
+                    <p>• $1.20-$1.25 ← Weekly OB Bottom</p>
+                    
+                    <h4 style="margin-top: 20px;">الإجراء:</h4>
+                    <p class="buy" style="font-size: 1.1em;">✅ حافظ على أمر $1.30 - تأخير 2-3 أيام فقط</p>
+                </div>
+
+                <h3 style="margin-top: 30px;">📈 السيناريو 2: اختراق صاعد (احتمال 30%)</h3>
+                <div class="alert-box" style="background: linear-gradient(135deg, rgba(56, 239, 125, 0.1) 0%, white 100%); border-color: #38ef7d;">
+                    <h4>المراحل:</h4>
+                    <p><strong>الاختراق:</strong></p>
+                    <p>• يخترق $1.75 بقوة وحجم عالي</p>
+                    <p>• كسر Bearish FVG</p>
+                    <p>• Bitcoin > $92K (محفز رئيسي)</p>
+                    <br>
+                    <p><strong>الأهداف:</strong></p>
+                    <p>• $1.85 ← Bullish FVG Fill</p>
+                    <p>• $2.00 ← Psychological + OB</p>
+                    <p>• $2.20 ← Weekly High</p>
+                    
+                    <h4 style="margin-top: 20px;">التفسير:</h4>
+                    <p>• Wave (v) فشلت - Truncation</p>
+                    <p>• بداية Wave (3) الصاعدة الكبرى</p>
+                    <p>• Wave (2) انتهت عند $1.575</p>
+                    
+                    <h4 style="margin-top: 20px;">الإجراء:</h4>
+                    <p class="hold" style="font-size: 1.1em;">⚠️ راقب $1.75 - إعادة تقييم عند الاختراق</p>
+                </div>
+
+                <h3 style="margin-top: 30px;">⚡ السيناريو 3: فخ صاعد (احتمال 20%)</h3>
+                <div class="alert-box alert-danger">
+                    <h4>المراحل:</h4>
+                    <p><strong>الفخ:</strong></p>
+                    <p>• يصل $1.75-$1.80 (اليوم/غداً)</p>
+                    <p>• Liquidity Sweep فوق $1.75</p>
+                    <p>• Smart Money يبيع على القمة</p>
+                    <br>
+                    <p><strong>الانهيار:</strong></p>
+                    <p>• رفض عنيف جداً من $1.80</p>
+                    <p>• انهيار سريع لـ $1.50 (خلال ساعات)</p>
+                    <p>• ثم مباشرة لـ $1.30 (خلال 2-3 أيام)</p>
+                    
+                    <h4 style="margin-top: 20px;">المحفزات:</h4>
+                    <p>• Bitcoin يفشل في الاختراق</p>
+                    <p>• حجم تداول منخفض على الصعود</p>
+                    <p>• RSI Divergence سلبي</p>
+                    
+                    <h4 style="margin-top: 20px;">الإجراء:</h4>
+                    <p class="buy" style="font-size: 1.1em;">✅ الأفضل لخطتك! وصول أسرع للهدف $1.30</p>
+                </div>
+
+                <h3 style="margin-top: 30px;">📊 جدول المقارنة:</h3>
+                <table>
+                    <tr>
+                        <th>المعيار</th>
+                        <th>السيناريو 1</th>
+                        <th>السيناريو 2</th>
+                        <th>السيناريو 3</th>
+                    </tr>
+                    <tr>
+                        <td>الاحتمالية</td>
+                        <td class="hold"><strong>50%</strong></td>
+                        <td>30%</td>
+                        <td>20%</td>
+                    </tr>
+                    <tr>
+                        <td>الوصول لـ $1.30</td>
+                        <td class="buy">نعم (3-7 أيام)</td>
+                        <td class="sell">لا (تأجيل)</td>
+                        <td class="buy">نعم (2-3 أيام)</td>
+                    </tr>
+                    <tr>
+                        <td>تأثير على الخطة</td>
+                        <td class="buy">تأخير بسيط</td>
+                        <td class="sell">إعادة تقييم</td>
+                        <td class="buy">تسريع</td>
+                    </tr>
+                    <tr>
+                        <td>الإجراء</td>
+                        <td class="buy">حافظ على الأمر</td>
+                        <td class="hold">راقب $1.75</td>
+                        <td class="buy">حافظ على الأمر</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- DCA Strategy Tab -->
+        <div id="dca" class="tab-content">
+            <div class="card">
+                <h2>💰 استراتيجية التعزيز DCA - مبنية على ICT + Elliott</h2>
+                
+                <div class="alert-box alert-warning">
+                    <h3 style="color: #667eea;">⏸️ المرحلة 0: الانتظار (الآن)</h3>
+                    <p><strong>السعر الحالي: $1.669</strong></p>
+                    <p style="font-size: 1.1em; margin-top: 15px;"><strong>🚫 لا تشتري الآن!</strong></p>
+                    <br>
+                    <p><strong>الأسباب:</strong></p>
+                    <p>• السعر في Premium Zone (60%)</p>
+                    <p>• قرب منطقة الرفض $1.70-$1.75</p>
+                    <p>• احتمال الهبوط: 70%</p>
+                    <p>• لا يوجد تأكيد للدخول</p>
+                    <br>
+                    <p style="color: #ff6a00; font-weight: bold;">⚠️ انتظر حتى يُرفض من $1.70-$1.75 ويكسر $1.60!</p>
+                </div>
+
+                <h3 style="margin-top: 30px;">🎯 المرحلة 1: الدخول الأول (أعلى أولوية)</h3>
+                <div class="alert-box alert-success">
+                    <table>
+                        <tr>
+                            <th>البند</th>
+                            <th>القيمة</th>
+                        </tr>
+                        <tr>
+                            <td><strong>نقطة الدخول</strong></td>
+                            <td class="buy"><strong>$1.30-$1.35</strong></td>
+                        </tr>
+                        <tr>
+                            <td>المبلغ</td>
+                            <td>$75 (42% من المتاح)</td>
+                        </tr>
+                        <tr>
+                            <td>الكمية</td>
+                            <td>~56 FIL</td>
+                        </tr>
+                        <tr>
+                            <td>توافق ICT</td>
+                            <td>Weekly OB Core + OTE 0.79</td>
+                        </tr>
+                        <tr>
+                            <td>توافق Elliott</td>
+                            <td>Wave C 1.618 Extension</td>
+                        </tr>
+                        <tr style="background: #e8f5e9;">
+                            <td><strong>نسبة التأكيد</strong></td>
+                            <td class="buy"><strong>95% ⭐⭐⭐⭐⭐</strong></td>
+                        </tr>
+                        <tr>
+                            <td>التوقيت المتوقع</td>
+                            <td>5-8 ديسمبر 2025</td>
+                        </tr>
+                        <tr>
+                            <td>الأولوية</td>
+                            <td><strong>⭐⭐⭐⭐⭐ أعلى أولوية</strong></td>
+                        </tr>
+                    </table>
+
+                    <h4 style="margin-top: 20px; color: #667eea;">لماذا $1.30؟</h4>
+                    <p>✅ تطابق تام: Fib 1.786 + OTE 0.79 + Wave C Target</p>
+                    <p>✅ قلب Weekly OB (أقوى منطقة طلب)</p>
+                    <p>✅ توافق 95% بين ICT و Elliott</p>
+                    <p>✅ احتمالية ارتداد قوي: 85%</p>
+
+                    <h4 style="margin-top: 20px; color: #667eea;">النتائج بعد هذه المرحلة:</h4>
+                    <p>• الكمية الجديدة: <strong>81.5 FIL</strong></p>
+                    <p>• متوسط السعر: <strong>$2.14</strong></p>
+                    <p>• نقطة التعادل: <strong>$2.14</strong> (+28% من $1.67)</p>
+                </div>
+
+                <h3 style="margin-top: 30px;">🎯 المرحلة 2: الدخول الثاني</h3>
+                <div class="alert-box" style="background: linear-gradient(135deg, rgba(56, 239, 125, 0.15) 0%, white 100%); border-color: #38ef7d;">
+                    <table>
+                        <tr>
+                            <th>البند</th>
+                            <th>القيمة</th>
+                        </tr>
+                        <tr>
+                            <td><strong>نقطة الدخول</strong></td>
+                            <td class="buy"><strong>$1.20-$1.25</strong></td>
+                        </tr>
+                        <tr>
+                            <td>المبلغ</td>
+                            <td>$60 (33% من المتاح)</td>
+                        </tr>
+                        <tr>
+                            <td>الكمية</td>
+                            <td>~48 FIL</td>
+                        </tr>
+                        <tr>
+                            <td>توافق ICT</td>
+                            <td>Weekly OB Bottom</td>
+                        </tr>
+                        <tr>
+                            <td>توافق Elliott</td>
+                            <td>Wave (2) Bottom / 2.00 Extension</td>
+                        </tr>
+                        <tr style="background: #e8f5e9;">
+                            <td><strong>نسبة التأكيد</strong></td>
+                            <td class="buy"><strong>91% ⭐⭐⭐⭐⭐</strong></td>
+                        </tr>
+                        <tr>
+                            <td>التوقيت المتوقع</td>
+                            <td>7-10 ديسمبر 2025</td>
+                        </tr>
+                        <tr>
+                            <td>الأولوية</td>
+                            <td><strong>⭐⭐⭐⭐</strong></td>
+                        </tr>
+                    </table>
+
+                    <h4 style="margin-top: 20px; color: #667eea;">لماذا $1.20-$1.25؟</h4>
+                    <p>✅ قاع Weekly OB (أقوى دعم)</p>
+                    <p>✅ Wave (2) Bottom المتوقع</p>
+                    <p>✅ Extreme Discount Zone</p>
+                    <p>✅ احتمالية انعكاس: 90%</p>
+
+                    <h4 style="margin-top: 20px; color: #667eea;">النتائج بعد هذه المرحلة:</h4>
+                    <p>• الكمية الجديدة: <strong>129.5 FIL</strong></p>
+                    <p>• متوسط السعر: <strong>$1.80</strong></p>
+                    <p>• نقطة التعادل: <strong>$1.80</strong> (+8% من $1.67)</p>
+                </div>
+
+                <h3 style="margin-top: 30px;">📊 جدول العوائد المتوقعة:</h3>
+                <table>
+                    <tr>
+                        <th colspan="3" style="background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%);">بعد تنفيذ المرحلة 1 فقط ($1.30)</th>
+                    </tr>
+                    <tr>
+                        <th>السعر</th>
+                        <th>الربح/الخسارة</th>
+                        <th>النسبة</th>
+                    </tr>
+                    <tr>
+                        <td>$1.50</td>
+                        <td class="sell">-$52</td>
+                        <td class="sell">-24%</td>
+                    </tr>
+                    <tr>
+                        <td>$2.00</td>
+                        <td class="buy">+$11</td>
+                        <td class="buy">+5%</td>
+                    </tr>
+                    <tr>
+                        <td>$2.50</td>
+                        <td class="buy">+$74</td>
+                        <td class="buy">+35%</td>
+                    </tr>
+                    <tr>
+                        <td>$3.00</td>
+                        <td class="buy">+$137</td>
+                        <td class="buy">+65%</td>
+                    </tr>
+                    <tr style="background: #e8f5e9;">
+                        <td><strong>$4.00</strong></td>
+                        <td class="buy"><strong>+$263</strong></td>
+                        <td class="buy"><strong>+125%</strong></td>
+                    </tr>
+                </table>
+
+                <table style="margin-top: 20px;">
+                    <tr>
+                        <th colspan="3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">بعد تنفيذ المرحلة 1+2 ($1.30+$1.25)</th>
+                    </tr>
+                    <tr>
+                        <th>السعر</th>
+                        <th>الربح/الخسارة</th>
+                        <th>النسبة</th>
+                    </tr>
+                    <tr>
+                        <td>$1.50</td>
+                        <td class="sell">-$39</td>
+                        <td class="sell">-14%</td>
+                    </tr>
+                    <tr>
+                        <td>$2.00</td>
+                        <td class="buy">+$96</td>
+                        <td class="buy">+35%</td>
+                    </tr>
+                    <tr>
+                        <td>$2.50</td>
+                        <td class="buy">+$231</td>
+                        <td class="buy">+84%</td>
+                    </tr>
+                    <tr>
+                        <td>$3.00</td>
+                        <td class="buy">+$366</td>
+                        <td class="buy">+133%</td>
+                    </tr>
+                    <tr style="background: #e8f5e9;">
+                        <td><strong>$4.00</strong></td>
+                        <td class="buy"><strong>+$636</strong></td>
+                        <td class="buy"><strong>+231%</strong></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Exit Strategy Tab -->
+        <div id="exit" class="tab-content">
+            <div class="card">
+                <h2>🚀 استراتيجية التخارج - جني الأرباح</h2>
+                
+                <div class="alert-box alert-success">
+                    <p style="font-size: 1.1em;">خطة متدرجة للتخارج بناءً على مستويات ICT + Elliott Wave</p>
+                </div>
+
+                <h3>💰 المرحلة 1: التعافي ($2.00-$2.20)</h3>
+                <table>
+                    <tr>
+                        <th>المستوى</th>
+                        <th>ICT تحليل</th>
+                        <th>Elliott تحليل</th>
+                        <th>الإجراء</th>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(56, 239, 125, 0.1) 0%, white 100%);">
+                        <td class="buy"><strong>$2.00</strong></td>
+                        <td>Psychological<br>Bullish OB</td>
+                        <td>Wave i من (3)<br>Minor Target</td>
+                        <td><strong>بيع 15%</strong><br>(~12 FIL)</td>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(56, 239, 125, 0.15) 0%, white 100%);">
+                        <td class="buy"><strong>$2.20</strong></td>
+                        <td>Weekly High<br>Major Resistance</td>
+                        <td>Wave iii من (3)<br>Target 1</td>
+                        <td><strong>بيع 15%</strong><br>(~10 FIL)</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 15px;"><strong>الربح المتوقع:</strong> <span class="buy">+$35-55 (+20-30%)</span></p>
+                <p><strong>الكمية المتبقية:</strong> ~105 FIL</p>
+
+                <h3 style="margin-top: 30px;">💰💰 المرحلة 2: النمو ($2.80-$3.50)</h3>
+                <table>
+                    <tr>
+                        <th>المستوى</th>
+                        <th>ICT تحليل</th>
+                        <th>Elliott تحليل</th>
+                        <th>الإجراء</th>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(56, 239, 125, 0.2) 0%, white 100%);">
+                        <td class="buy"><strong>$2.80</strong></td>
+                        <td>متوسط دخولك<br>Break Even Zone</td>
+                        <td>Wave iii من (3)<br>Extension</td>
+                        <td><strong>بيع 20%</strong><br>(~21 FIL)</td>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(56, 239, 125, 0.25) 0%, white 100%);">
+                        <td class="buy"><strong>$3.50</strong></td>
+                        <td>Major Supply Zone</td>
+                        <td>Wave v من (3)<br>Target</td>
+                        <td><strong>بيع 20%</strong><br>(~17 FIL)</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 15px;"><strong>الربح المتوقع:</strong> <span class="buy">+$150-220 (+85-125%)</span></p>
+                <p><strong>الكمية المتبقية:</strong> ~67 FIL</p>
+
+                <h3 style="margin-top: 30px;">💰💰💰 المرحلة 3: القمة ($4.50-$6.00)</h3>
+                <table>
+                    <tr>
+                        <th>المستوى</th>
+                        <th>ICT تحليل</th>
+                        <th>Elliott تحليل</th>
+                        <th>الإجراء</th>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(56, 239, 125, 0.3) 0%, white 100%);">
+                        <td class="buy"><strong>$4.50</strong></td>
+                        <td>Fibonacci Extension<br>Strong Resistance</td>
+                        <td>Wave (3) Target</td>
+                        <td><strong>بيع 15%</strong><br>(~10 FIL)</td>
+                    </tr>
+                    <tr style="background: linear-gradient(90deg, rgba(56, 239, 125, 0.35) 0%, white 100%);">
+                        <td class="buy"><strong>$6.00+</strong></td>
+                        <td>Major Highs<br>Extreme Premium</td>
+                        <td>Wave (3) Extended<br>Euphoria</td>
+                        <td><strong>بيع الباقي</strong><br>(~57 FIL)</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 15px;"><strong>الربح النهائي:</strong> <span class="buy">+$500-800 (+280-450%)</span></p>
+
+                <div class="alert-box alert-success" style="margin-top: 30px;">
+                    <h3 style="color: #667eea;">📊 ملخص التخارج:</h3>
+                    <table>
+                        <tr>
+                            <th>المرحلة</th>
+                            <th>النسبة</th>
+                            <th>المتوسط</th>
+                            <th>الربح</th>
+                        </tr>
+                        <tr>
+                            <td>التعافي</td>
+                            <td>30%</td>
+                            <td>$2.10</td>
+                            <td class="buy">+20-30%</td>
+                        </tr>
+                        <tr>
+                            <td>النمو</td>
+                            <td>40%</td>
+                            <td>$3.15</td>
+                            <td class="buy">+85-125%</td>
+                        </tr>
+                        <tr style="background: #e8f5e9;">
+                            <td>القمة</td>
+                            <td>30%</td>
+                            <td>$5.25</td>
+                            <td class="buy">+280-450%</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculators Tab -->
+        <div id="calculators" class="tab-content">
+            <div class="card">
+                <h2>🧮 الحاسبات التفاعلية</h2>
+                
+                <div class="calculator">
+                    <h3>1️⃣ حاسبة التعزيز DCA</h3>
+                    <div class="input-group">
+                        <label>الكمية الحالية (FIL):</label>
+                        <input type="number" id="currentAmount" value="25.5" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>متوسط السعر الحالي ($):</label>
+                        <input type="number" id="currentAvg" value="2.754" step="0.001">
+                    </div>
+                    <div class="input-group">
+                        <label>مبلغ التعزيز ($):</label>
+                        <input type="number" id="dcaAmount" value="75" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label>سعر التعزيز ($):</label>
+                        <input type="number" id="dcaPrice" value="1.30" step="0.01">
+                    </div>
+                    <button class="calc-button" onclick="calculateDCA()">احسب التعزيز</button>
+                    <div id="dcaResult" class="result-box" style="display: none;"></div>
+                </div>
+
+                <div class="calculator" style="margin-top: 30px;">
+                    <h3>2️⃣ حاسبة الربح/الخسارة</h3>
+                    <div class="input-group">
+                        <label>الكمية (FIL):</label>
+                        <input type="number" id="plAmount" value="81.5" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>سعر الشراء ($):</label>
+                        <input type="number" id="buyPrice" value="2.14" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label>السعر المستهدف ($):</label>
+                        <input type="number" id="targetPrice" value="2.50" step="0.01">
+                    </div>
+                    <button class="calc-button" onclick="calculatePL()">احسب الربح/الخسارة</button>
+                    <div id="plResult" class="result-box" style="display: none;"></div>
+                </div>
+
+                <div class="calculator" style="margin-top: 30px;">
+                    <h3>3️⃣ حاسبة نقطة التعادل</h3>
+                    <div class="input-group">
+                        <label>الكمية الإجمالية (FIL):</label>
+                        <input type="number" id="beAmount" value="81.5" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>متوسط السعر الجديد ($):</label>
+                        <input type="number" id="beAvg" value="2.14" step="0.001">
+                    </div>
+                    <div class="input-group">
+                        <label>السعر الحالي ($):</label>
+                        <input type="number" id="beCurrent" value="1.669" step="0.001">
+                    </div>
+                    <button class="calc-button" onclick="calculateBreakEven()">احسب نقطة التعادل</button>
+                    <div id="beResult" class="result-box" style="display: none;"></div>
+                </div>
+
+                <div class="calculator" style="margin-top: 30px;">
+                    <h3>4️⃣ حاسبة السيناريوهات</h3>
+                    <div class="input-group">
+                        <label>الكمية (FIL):</label>
+                        <input type="number" id="scAmount" value="81.5" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label>متوسط السعر ($):</label>
+                        <input type="number" id="scAvg" value="2.14" step="0.001">
+                    </div>
+                    <button class="calc-button" onclick="calculateScenarios()">احسب جميع السيناريوهات</button>
+                    <div id="scResult" class="result-box" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; padding: 20px; text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+            <p style="font-size: 1.1em; margin-bottom: 10px;">📊 تحليل شامل مبني على النقاط المشتركة بين ICT و Elliott Wave</p>
+            <p style="font-size: 0.95em; opacity: 0.9;">نسبة التوافق الإجمالي: 87% ⭐⭐⭐⭐⭐</p>
+            <p style="font-size: 0.85em; margin-top: 15px; opacity: 0.8;">⚠️ هذا التحليل لأغراض تعليمية فقط. يرجى إجراء بحثك الخاص قبل اتخاذ أي قرارات استثمارية.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            const contents = document.getElementsByClassName('tab-content');
+            const buttons = document.getElementsByClassName('tab-button');
+            
+            for (let content of contents) {
+                content.classList.remove('active');
+            }
+            
+            for (let button of buttons) {
+                button.classList.remove('active');
+            }
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // DCA Calculator
+        function calculateDCA() {
+            const currentAmount = parseFloat(document.getElementById('currentAmount').value);
+            const currentAvg = parseFloat(document.getElementById('currentAvg').value);
+            const dcaAmount = parseFloat(document.getElementById('dcaAmount').value);
+            const dcaPrice = parseFloat(document.getElementById('dcaPrice').value);
+            
+            const currentValue = currentAmount * currentAvg;
+            const newTokens = dcaAmount / dcaPrice;
+            const totalTokens = currentAmount + newTokens;
+            const totalValue = currentValue + dcaAmount;
+            const newAvg = totalValue / totalTokens;
+            const improvement = ((currentAvg - newAvg) / currentAvg * 100).toFixed(2);
+            
+            const resultDiv = document.getElementById('dcaResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <h3 style="color: #667eea; margin-bottom: 15px;">📊 النتائج:</h3>
+                <p><strong>الكمية الجديدة:</strong> ${totalTokens.toFixed(2)} FIL (زيادة ${newTokens.toFixed(2)} FIL)</p>
+                <p><strong>متوسط السعر الجديد:</strong> $${newAvg.toFixed(4)}</p>
+                <p><strong>تحسن متوسط السعر:</strong> <span style="color: #38ef7d; font-weight: bold;">${improvement}%</span></p>
+                <p><strong>القيمة الإجمالية:</strong> $${totalValue.toFixed(2)}</p>
+                <hr style="margin: 15px 0;">
+                <p style="color: #667eea;"><strong>💡 نقطة التعادل الجديدة:</strong> $${newAvg.toFixed(4)}</p>
+                <p><strong>الربح المطلوب:</strong> ${((newAvg / dcaPrice - 1) * 100).toFixed(2)}% من سعر التعزيز</p>
+            `;
+        }
+
+        // Profit/Loss Calculator
+        function calculatePL() {
+            const amount = parseFloat(document.getElementById('plAmount').value);
+            const buyPrice = parseFloat(document.getElementById('buyPrice').value);
+            const targetPrice = parseFloat(document.getElementById('targetPrice').value);
+            
+            const costBasis = amount * buyPrice;
+            const targetValue = amount * targetPrice;
+            const profitLoss = targetValue - costBasis;
+            const profitLossPercent = ((targetPrice - buyPrice) / buyPrice * 100).toFixed(2);
+            const color = profitLoss >= 0 ? '#38ef7d' : '#ff6a00';
+            const sign = profitLoss >= 0 ? '+' : '';
+            
+            const resultDiv = document.getElementById('plResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <h3 style="color: #667eea; margin-bottom: 15px;">💰 النتائج:</h3>
+                <p><strong>تكلفة الشراء:</strong> $${costBasis.toFixed(2)}</p>
+                <p><strong>القيمة المستهدفة:</strong> $${targetValue.toFixed(2)}</p>
+                <p><strong>الربح/الخسارة:</strong> <span style="color: ${color}; font-weight: bold; font-size: 1.3em;">${sign}$${profitLoss.toFixed(2)}</span></p>
+                <p><strong>النسبة المئوية:</strong> <span style="color: ${color}; font-weight: bold; font-size: 1.2em;">${sign}${profitLossPercent}%</span></p>
+                <hr style="margin: 15px 0;">
+                <p style="font-size: 0.9em; color: #666;">عند سعر $${targetPrice.toFixed(2)}</p>
+            `;
+        }
+
+        // Break Even Calculator
+        function calculateBreakEven() {
+            const amount = parseFloat(document.getElementById('beAmount').value);
+            const avgPrice = parseFloat(document.getElementById('beAvg').value);
+            const currentPrice = parseFloat(document.getElementById('beCurrent').value);
+            
+            const requiredIncrease = ((avgPrice - currentPrice) / currentPrice * 100).toFixed(2);
+            const currentValue = amount * currentPrice;
+            const targetValue = amount * avgPrice;
+            const difference = targetValue - currentValue;
+            
+            const resultDiv = document.getElementById('beResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <h3 style="color: #667eea; margin-bottom: 15px;">⚖️ النتائج:</h3>
+                <p><strong>نقطة التعادل:</strong> <span style="font-size: 1.3em; color: #667eea; font-weight: bold;">$${avgPrice.toFixed(4)}</span></p>
+                <p><strong>الزيادة المطلوبة:</strong> <span style="color: #ff6a00; font-weight: bold; font-size: 1.2em;">+${requiredIncrease}%</span></p>
+                <p><strong>القيمة الحالية:</strong> $${currentValue.toFixed(2)}</p>
+                <p><strong>القيمة عند التعادل:</strong> $${targetValue.toFixed(2)}</p>
+                <p><strong>الفرق:</strong> $${difference.toFixed(2)}</p>
+            `;
+        }
+
+        // Scenarios Calculator
+        function calculateScenarios() {
+            const amount = parseFloat(document.getElementById('scAmount').value);
+            const avgPrice = parseFloat(document.getElementById('scAvg').value);
+            
+            const scenarios = [
+                { price: 1.50, name: 'هبوط إضافي' },
+                { price: 2.00, name: 'تعافي جزئي' },
+                { price: 2.50, name: 'تحسن ملحوظ' },
+                { price: 3.00, name: 'صعود جيد' },
+                { price: 4.00, name: 'صعود قوي' },
+                { price: 6.00, name: 'هدف متفائل' }
+            ];
+            
+            let html = '<h3 style="color: #667eea; margin-bottom: 15px;">📈 السيناريوهات المختلفة:</h3><table style="width: 100%;"><tr><th>السيناريو</th><th>السعر</th><th>الربح/الخسارة</th><th>النسبة</th></tr>';
+            
+            scenarios.forEach(scenario => {
+                const value = amount * scenario.price;
+                const cost = amount * avgPrice;
+                const pl = value - cost;
+                const percent = ((scenario.price - avgPrice) / avgPrice * 100).toFixed(2);
+                const color = pl >= 0 ? '#38ef7d' : '#ff6a00';
+                const sign = pl >= 0 ? '+' : '';
+                
+                html += `<tr><td>${scenario.name}</td><td>$${scenario.price.toFixed(2)}</td><td style="color: ${color}; font-weight: bold;">${sign}$${pl.toFixed(2)}</td><td style="color: ${color}; font-weight: bold;">${sign}${percent}%</td></tr>`;
+            });
+            
+            html += '</table>';
+            
+            const resultDiv = document.getElementById('scResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

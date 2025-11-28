@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحديث AVAX - 25 نوفمبر 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header .price {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .header .change {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            background: rgba(0,255,0,0.2);
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-right: 5px solid #667eea;
+        }
+        
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .card h3 {
+            color: #764ba2;
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .positive {
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .negative {
+            color: #ef4444;
+            font-weight: bold;
+        }
+        
+        .neutral {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            border-right: 4px solid #10b981;
+            color: #065f46;
+        }
+        
+        .alert-warning {
+            background: #fef3c7;
+            border-right: 4px solid #f59e0b;
+            color: #92400e;
+        }
+        
+        .alert-danger {
+            background: #fee2e2;
+            border-right: 4px solid #ef4444;
+            color: #991b1b;
+        }
+        
+        .alert-info {
+            background: #dbeafe;
+            border-right: 4px solid #3b82f6;
+            color: #1e40af;
+        }
+        
+        .chart-ascii {
+            background: #1e293b;
+            color: #10b981;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.2;
+            font-size: 0.9em;
+        }
+        
+        .calculator {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            margin: 20px 0;
+        }
+        
+        .calculator input, .calculator select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .calculator button {
+            width: 100%;
+            padding: 15px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .calculator button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .result {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 1.1em;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e5e7eb;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .header .price {
+                font-size: 2em;
+            }
+            .tabs {
+                flex-direction: column;
+            }
+            table {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 تحديث AVAX - 25 نوفمبر 2025</h1>
+            <div class="price">$14.24</div>
+            <div class="change positive">+$0.35 (+2.52%) 📈</div>
+            <p style="margin-top: 15px;">⏰ 2:43 PM EST | الثلاثاء 25 نوفمبر 2025</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('summary')">📊 الملخص</button>
+            <button class="tab" onclick="showTab('portfolio')">💼 المحفظة</button>
+            <button class="tab" onclick="showTab('analysis')">📈 التحليل الفني</button>
+            <button class="tab" onclick="showTab('targets')">🎯 الأهداف</button>
+            <button class="tab" onclick="showTab('calculator')">🧮 الحاسبة</button>
+        </div>
+        
+        <!-- Summary Tab -->
+        <div id="summary" class="content active">
+            <div class="card">
+                <h2>🎉 ما حدث اليوم؟</h2>
+                
+                <div class="alert alert-success">
+                    ✅ كسر $14.00 بقوة! توقعاتنا تحققت مرة أخرى!
+                </div>
+                
+                <h3>⏰ الجدول الزمني:</h3>
+                <table>
+                    <tr>
+                        <th>الوقت</th>
+                        <th>السعر</th>
+                        <th>الحدث</th>
+                    </tr>
+                    <tr>
+                        <td>أمس 7:30 PM</td>
+                        <td class="positive">$13.78</td>
+                        <td>✅ تنفيذ أمرك الأول</td>
+                    </tr>
+                    <tr>
+                        <td>الليلة الماضية</td>
+                        <td>$13.70-$13.90</td>
+                        <td>⏳ تماسك وبناء قاعدة</td>
+                    </tr>
+                    <tr>
+                        <td>صباح اليوم</td>
+                        <td>$13.80-$14.00</td>
+                        <td>🔄 محاولات كسر $14.00</td>
+                    </tr>
+                    <tr>
+                        <td>الآن (2:43 PM)</td>
+                        <td class="positive">$14.24</td>
+                        <td>🚀 كسر $14.00 بنجاح!</td>
+                    </tr>
+                </table>
+                
+                <h3>📊 المستويات المكسورة:</h3>
+                <ul style="font-size: 1.1em; line-height: 2;">
+                    <li class="positive">✅ $14.00 - مستوى نفسي مهم</li>
+                    <li class="positive">✅ $14.17 - أعلى مستوى اليوم</li>
+                    <li class="positive">✅ $14.24 - السعر الحالي</li>
+                </ul>
+                
+                <h3>🎯 المستويات القادمة:</h3>
+                <div class="chart-ascii">
+$15.00 ══════════╣ نفسي + FVG (هدف مهم)
+       
+$14.75 ──────────╣ مقاومة متوسطة
+       
+$14.50 ══════════╣ TP1 - OTE 0.62
+       
+$14.28 ──────────╣ مقاومة فورية
+       
+$14.24 ●●●●●●●●●╣ نحن هنا! 🚀
+       
+$14.00 ══════════╣ مكسور ✅ (تحول لدعم)
+       
+$13.80 ──────────╣ دعم قوي (CHoCH)
+       
+$13.60 ──────────╣ دعم متوسط
+                </div>
+            </div>
+        </div>
+        
+        <!-- Portfolio Tab -->
+        <div id="portfolio" class="content">
+            <div class="card">
+                <h2>💼 تحليل محفظتك</h2>
+                
+                <h3>📊 الوضع الحالي:</h3>
+                <table>
+                    <tr>
+                        <th>البند</th>
+                        <th>القيمة</th>
+                    </tr>
+                    <tr>
+                        <td>إجمالي العملات</td>
+                        <td class="positive">13 AVAX</td>
+                    </tr>
+                    <tr>
+                        <td>متوسط الدخول</td>
+                        <td>$19.14</td>
+                    </tr>
+                    <tr>
+                        <td>إجمالي الاستثمار</td>
+                        <td>$248.82</td>
+                    </tr>
+                    <tr>
+                        <td>القيمة الحالية</td>
+                        <td class="positive">$185.12</td>
+                    </tr>
+                    <tr>
+                        <td>ربح/خسارة</td>
+                        <td class="negative">-$63.70 (-25.6%)</td>
+                    </tr>
+                </table>
+                
+                <div class="alert alert-success">
+                    🎉 بفضل استراتيجية DCA الخاصة بك، خسارتك تحسنت من -31.4% إلى -25.6%!
+                    <br><br>
+                    تحسن: <span class="positive">+5.8%</span> 🎉
+                </div>
+                
+                <h3>📈 مقارنة - لو لم تدخل DCA:</h3>
+                <table>
+                    <tr>
+                        <th>السيناريو</th>
+                        <th>العملات</th>
+                        <th>المتوسط</th>
+                        <th>الخسارة</th>
+                    </tr>
+                    <tr>
+                        <td>بدون DCA</td>
+                        <td>10 AVAX</td>
+                        <td>$20.75</td>
+                        <td class="negative">-31.4%</td>
+                    </tr>
+                    <tr>
+                        <td class="positive">مع DCA ✅</td>
+                        <td class="positive">13 AVAX</td>
+                        <td class="positive">$19.14</td>
+                        <td class="neutral">-25.6%</td>
+                    </tr>
+                </table>
+                
+                <h3>💪 نقاط القوة:</h3>
+                <ul style="font-size: 1.1em; line-height: 2;">
+                    <li>✅ خفضت متوسط الدخول بمقدار $1.61</li>
+                    <li>✅ زادت عدد العملات من 10 إلى 13 (+30%)</li>
+                    <li>✅ نقطة التعادل انخفضت من $20.75 إلى $19.14</li>
+                    <li>✅ أصبحت أقرب للتعادل بنسبة 7.7%</li>
+                </ul>
+                
+                <h3>⏳ الأمر الثاني @ $13.20:</h3>
+                <div class="alert alert-warning">
+                    ⚠️ <strong>معلق - لم ينفذ</strong>
+                    <br><br>
+                    السبب: السعر ارتفع بدلاً من الهبوط
+                    <br>
+                    الاحتمالية: 20-30% فقط (كانت 60%)
+                    <br>
+                    السبب: momentum صعودي قوي
+                    <br><br>
+                    💡 قد لا ينفذ إذا استمر الصعود لـ $15+
+                </div>
+            </div>
+        </div>
+        
+        <!-- Analysis Tab -->
+        <div id="analysis" class="content">
+            <div class="card">
+                <h2>📈 التحليل الفني المتقدم</h2>
+                
+                <h3>🔍 تحليل ICT:</h3>
+                
+                <div class="alert alert-success">
+                    ✅ <strong>Market Structure: صعودي قوي</strong>
+                    <br><br>
+                    • Higher High @ $14.24 ✅
+                    <br>
+                    • Higher Low @ $13.70 ✅
+                    <br>
+                    • CHoCH confirmed @ $13.80 ✅
+                    <br>
+                    • Momentum قوي نحو $15.00
+                </div>
+                
+                <h3>💎 Order Blocks:</h3>
+                <table>
+                    <tr>
+                        <th>النوع</th>
+                        <th>المستوى</th>
+                        <th>القوة</th>
+                        <th>الحالة</th>
+                    </tr>
+                    <tr>
+                        <td>Bullish OB</td>
+                        <td>$13.70-$13.80</td>
+                        <td class="positive">قوي جداً</td>
+                        <td>✅ تم الاختبار</td>
+                    </tr>
+                    <tr>
+                        <td>Bullish OB</td>
+                        <td>$13.20-$13.50</td>
+                        <td class="positive">قوي</td>
+                        <td>⏳ احتياطي</td>
+                    </tr>
+                    <tr>
+                        <td>Bullish OB</td>
+                        <td>$12.58-$13.00</td>
+                        <td class="positive">قوي جداً</td>
+                        <td>🛡️ خط دفاع</td>
+                    </tr>
+                </table>
+                
+                <h3>🎯 Fair Value Gaps (FVG):</h3>
+                <ul style="font-size: 1.1em; line-height: 2;">
+                    <li class="positive">✅ Bullish FVG @ $13.80-$14.00 (ملئ جزئياً)</li>
+                    <li class="neutral">⏳ Target FVG @ $14.50-$15.00 (يحتاج ملء)</li>
+                    <li class="neutral">⏳ Major FVG @ $15.50-$16.00 (هدف متوسط)</li>
+                </ul>
+                
+                <h3>📊 Premium/Discount Analysis:</h3>
+                <div class="chart-ascii">
+Premium Zone (100%)  $18.50 ════════════════════╗
+                                                ║
+Equilibrium (50%)    $15.45 ════════════════════╣ 50%
+                                                ║
+                     $14.24 ●●●●●●●●●●●●●●●●●●●╣ نحن هنا (30%)
+                                                ║
+Discount Zone (0%)   $12.40 ════════════════════╝
+
+الوضع: ما زلنا في Discount Zone (30%)
+التفسير: مجال للصعود متاح! 🚀
+                </div>
+                
+                <h3>⚡ Kill Zones Performance:</h3>
+                <table>
+                    <tr>
+                        <th>الجلسة</th>
+                        <th>التوقيت (EST)</th>
+                        <th>الأداء اليوم</th>
+                    </tr>
+                    <tr>
+                        <td>Asian 🌏</td>
+                        <td>8PM - 12AM</td>
+                        <td class="neutral">تماسك</td>
+                    </tr>
+                    <tr>
+                        <td>London 🌍</td>
+                        <td>2AM - 5AM</td>
+                        <td class="positive">بناء momentum</td>
+                    </tr>
+                    <tr>
+                        <td>New York 🇺🇸</td>
+                        <td>7AM - 10AM</td>
+                        <td class="positive">كسر $14.00 ✅</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Targets Tab -->
+        <div id="targets" class="content">
+            <div class="card">
+                <h2>🎯 الأهداف والاستراتيجية</h2>
+                
+                <h3>📊 الأهداف التفصيلية:</h3>
+                <table>
+                    <tr>
+                        <th>الهدف</th>
+                        <th>السعر</th>
+                        <th>قيمة المحفظة</th>
+                        <th>ربح/خسارة</th>
+                        <th>المطلوب</th>
+                    </tr>
+                    <tr>
+                        <td>الحالي</td>
+                        <td class="positive">$14.24</td>
+                        <td>$185.12</td>
+                        <td class="negative">-$63.70 (-25.6%)</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>TP1</td>
+                        <td>$14.50</td>
+                        <td>$188.50</td>
+                        <td class="negative">-$60.32 (-24.2%)</td>
+                        <td class="neutral">+1.8%</td>
+                    </tr>
+                    <tr>
+                        <td>TP2</td>
+                        <td>$15.00</td>
+                        <td>$195.00</td>
+                        <td class="negative">-$53.82 (-21.6%)</td>
+                        <td class="neutral">+5.3%</td>
+                    </tr>
+                    <tr>
+                        <td>TP3</td>
+                        <td>$16.00</td>
+                        <td>$208.00</td>
+                        <td class="negative">-$40.82 (-16.4%)</td>
+                        <td class="neutral">+12.4%</td>
+                    </tr>
+                    <tr>
+                        <td>TP4</td>
+                        <td>$18.00</td>
+                        <td>$234.00</td>
+                        <td class="negative">-$14.82 (-6.0%)</td>
+                        <td class="neutral">+26.4%</td>
+                    </tr>
+                    <tr style="background: #d1fae5;">
+                        <td><strong>التعادل</strong></td>
+                        <td><strong>$19.14</strong></td>
+                        <td><strong>$248.82</strong></td>
+                        <td class="neutral"><strong>$0.00 (0%)</strong></td>
+                        <td class="neutral"><strong>+34.4%</strong></td>
+                    </tr>
+                    <tr>
+                        <td>متوسطك القديم</td>
+                        <td>$20.75</td>
+                        <td>$269.75</td>
+                        <td class="positive">+$20.93 (+8.4%)</td>
+                        <td class="neutral">+45.7%</td>
+                    </tr>
+                </table>
+                
+                <h3>📈 استراتيجية جني الأرباح المقترحة:</h3>
+                <div class="alert alert-info">
+                    <strong>خطة تدريجية:</strong>
+                    <br><br>
+                    <strong>عند $15.00:</strong> بيع 15% (2 AVAX)
+                    <br>
+                    → استرجاع: ~$30 | خفض المخاطر
+                    <br><br>
+                    <strong>عند $16.00:</strong> بيع 20% (2-3 AVAX)
+                    <br>
+                    → استرجاع: ~$32-48 | تأمين جزء من رأس المال
+                    <br><br>
+                    <strong>عند $18.00:</strong> بيع 25% (3 AVAX)
+                    <br>
+                    → استرجاع: ~$54 | قريب من التعادل
+                    <br><br>
+                    <strong>عند $19.14:</strong> بيع 20% (2-3 AVAX)
+                    <br>
+                    → تعادل تام! ✅
+                    <br><br>
+                    <strong>الباقي (20%):</strong> Hold للمدى الطويل ($25-$30+)
+                </div>
+                
+                <h3>⚠️ Stop Loss:</h3>
+                <div class="alert alert-danger">
+                    <strong>Stop Loss محدث:</strong>
+                    <br><br>
+                    إغلاق يومي تحت $13.50 = تحذير
+                    <br>
+                    إغلاق يومي تحت $13.20 = خطر
+                    <br>
+                    إغلاق يومي تحت $12.80 = خروج إجباري
+                </div>
+            </div>
+        </div>
+        
+        <!-- Calculator Tab -->
+        <div id="calculator" class="content">
+            <div class="card">
+                <h2>🧮 حاسبات تفاعلية</h2>
+                
+                <div class="calculator">
+                    <h3>💰 حاسبة الربح/الخسارة</h3>
+                    <label>السعر المستهدف ($):</label>
+                    <input type="number" id="targetPrice" value="15.00" step="0.01">
+                    
+                    <button onclick="calculatePnL()">احسب النتيجة</button>
+                    
+                    <div id="pnlResult" class="result"></div>
+                </div>
+                
+                <div class="calculator" style="margin-top: 20px;">
+                    <h3>📊 حاسبة DCA</h3>
+                    <label>عدد العملات الجديدة:</label>
+                    <input type="number" id="newCoins" value="3" step="0.1">
+                    
+                    <label>سعر الشراء ($):</label>
+                    <input type="number" id="buyPrice" value="13.20" step="0.01">
+                    
+                    <button onclick="calculateDCA()">احسب المتوسط الجديد</button>
+                    
+                    <div id="dcaResult" class="result"></div>
+                </div>
+                
+                <div class="calculator" style="margin-top: 20px;">
+                    <h3>🎯 حاسبة نقطة التعادل</h3>
+                    <label>إجمالي الاستثمار ($):</label>
+                    <input type="number" id="totalInvest" value="248.82" step="0.01">
+                    
+                    <label>إجمالي العملات:</label>
+                    <input type="number" id="totalCoins" value="13" step="0.1">
+                    
+                    <button onclick="calculateBreakeven()">احسب التعادل</button>
+                    
+                    <div id="breakevenResult" class="result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            // Hide all content
+            const contents = document.querySelectorAll('.content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        function calculatePnL() {
+            const currentCoins = 13;
+            const currentAvg = 19.14;
+            const currentInvestment = currentCoins * currentAvg;
+            const targetPrice = parseFloat(document.getElementById('targetPrice').value);
+            
+            const targetValue = currentCoins * targetPrice;
+            const pnl = targetValue - currentInvestment;
+            const pnlPercent = (pnl / currentInvestment * 100).toFixed(1);
+            const neededChange = ((targetPrice / 14.24 - 1) * 100).toFixed(1);
+            
+            let resultHTML = `
+                <h4>النتيجة عند $${targetPrice.toFixed(2)}:</h4>
+                <p>قيمة المحفظة: $${targetValue.toFixed(2)}</p>
+                <p>ربح/خسارة: <span class="${pnl >= 0 ? 'positive' : 'negative'}">$${pnl.toFixed(2)} (${pnlPercent}%)</span></p>
+                <p>محتاج ارتفاع: ${neededChange}% من السعر الحالي</p>
+            `;
+            
+            document.getElementById('pnlResult').innerHTML = resultHTML;
+        }
+        
+        function calculateDCA() {
+            const currentCoins = 13;
+            const currentAvg = 19.14;
+            const currentInvestment = currentCoins * currentAvg;
+            
+            const newCoins = parseFloat(document.getElementById('newCoins').value);
+            const buyPrice = parseFloat(document.getElementById('buyPrice').value);
+            const newInvestment = newCoins * buyPrice;
+            
+            const totalCoins = currentCoins + newCoins;
+            const totalInvestment = currentInvestment + newInvestment;
+            const newAvg = totalInvestment / totalCoins;
+            const improvement = currentAvg - newAvg;
+            const improvementPercent = (improvement / currentAvg * 100).toFixed(1);
+            
+            let resultHTML = `
+                <h4>النتيجة بعد DCA:</h4>
+                <p>إجمالي العملات: ${totalCoins.toFixed(1)} AVAX</p>
+                <p>إجمالي الاستثمار: $${totalInvestment.toFixed(2)}</p>
+                <p>المتوسط الجديد: <span class="positive">$${newAvg.toFixed(2)}</span></p>
+                <p>التحسين: <span class="positive">-$${improvement.toFixed(2)} (-${improvementPercent}%)</span></p>
+            `;
+            
+            document.getElementById('dcaResult').innerHTML = resultHTML;
+        }
+        
+        function calculateBreakeven() {
+            const totalInvest = parseFloat(document.getElementById('totalInvest').value);
+            const totalCoins = parseFloat(document.getElementById('totalCoins').value);
+            
+            const breakeven = totalInvest / totalCoins;
+            const currentPrice = 14.24;
+            const needed = ((breakeven / currentPrice - 1) * 100).toFixed(1);
+            
+            let resultHTML = `
+                <h4>نقطة التعادل:</h4>
+                <p>السعر المطلوب: <span class="positive">$${breakeven.toFixed(2)}</span></p>
+                <p>السعر الحالي: $${currentPrice}</p>
+                <p>محتاج ارتفاع: <span class="${needed > 0 ? 'neutral' : 'positive'}">${needed}%</span></p>
+            `;
+            
+            document.getElementById('breakevenResult').innerHTML = resultHTML;
+        }
+    </script>
+</body>
+</html>
